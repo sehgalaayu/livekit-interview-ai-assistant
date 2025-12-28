@@ -1,129 +1,306 @@
-<a href="https://livekit.io/">
-  <img src="./.github/assets/livekit-mark.png" alt="LiveKit logo" width="100" height="100">
-</a>
+# LiveKit Interview AI Assistant
 
-# LiveKit Agents Starter - Node.js
+A complete voice AI interview assistant built with [LiveKit Agents](https://docs.livekit.io/agents) for Node.js. This project enables you to conduct automated technical interviews using AI-powered voice conversations.
 
-A complete starter project for building voice AI apps with [LiveKit Agents for Node.js](https://github.com/livekit/agents-js) and [LiveKit Cloud](https://cloud.livekit.io/).
+## 🎯 Features
 
-The starter project includes:
+- **Voice AI Interview Assistant**: Conducts technical interviews on any topic (JavaScript, Python, React, etc.)
+- **Progressive Questioning**: Asks 6-8 progressively challenging questions from fundamentals to advanced topics
+- **Real-time Feedback**: Provides constructive feedback after each answer
+- **Web Frontend**: Beautiful Next.js-based web interface for candidates to interact with the assistant
+- **Embeddable Widget**: Can be embedded into any website as a popup or iframe
+- **Background Noise Cancellation**: Built-in noise cancellation for clear audio
+- **Multilingual Support**: Supports multiple languages with LiveKit's turn detector
+- **Production Ready**: Includes Dockerfile and deployment configurations
 
-- A simple voice AI assistant, ready for extension and customization
-- A voice AI pipeline with [models](https://docs.livekit.io/agents/models) from OpenAI, Cartesia, and AssemblyAI served through LiveKit Cloud
-  - Easily integrate your preferred [LLM](https://docs.livekit.io/agents/models/llm/), [STT](https://docs.livekit.io/agents/models/stt/), and [TTS](https://docs.livekit.io/agents/models/tts/) instead, or swap to a realtime model like the [OpenAI Realtime API](https://docs.livekit.io/agents/models/realtime/openai)
-- [LiveKit Turn Detector](https://docs.livekit.io/agents/build/turns/turn-detector/) for contextually-aware speaker detection, with multilingual support
-- [Background voice cancellation](https://docs.livekit.io/home/cloud/noise-cancellation/)
-- Integrated [metrics and logging](https://docs.livekit.io/agents/build/metrics/)
-- A Dockerfile ready for [production deployment](https://docs.livekit.io/agents/ops/deployment/)
+## 📋 Prerequisites
 
-This starter app is compatible with any [custom web/mobile frontend](https://docs.livekit.io/agents/start/frontend/) or [SIP-based telephony](https://docs.livekit.io/agents/start/telephony/).
+- **Node.js** >= 22.0.0
+- **pnpm** >= 10.0.0
+- **LiveKit Cloud Account** ([Sign up here](https://cloud.livekit.io/))
+- **LiveKit API Credentials** (URL, API Key, API Secret)
 
-## Coding agents and MCP
+## 🚀 Quick Start
 
-This project is designed to work with coding agents like [Cursor](https://www.cursor.com/) and [Claude Code](https://www.anthropic.com/claude-code).
-
-To get the most out of these tools, install the [LiveKit Docs MCP server](https://docs.livekit.io/mcp).
-
-For Cursor, use this link:
-
-[![Install MCP Server](https://cursor.com/deeplink/mcp-install-light.svg)](https://cursor.com/en-US/install-mcp?name=livekit-docs&config=eyJ1cmwiOiJodHRwczovL2RvY3MubGl2ZWtpdC5pby9tY3AifQ%3D%3D)
-
-For Claude Code, run this command:
-
-```
-claude mcp add --transport http livekit-docs https://docs.livekit.io/mcp
-```
-
-For Codex CLI, use this command to install the server:
-
-```
-codex mcp add --url https://docs.livekit.io/mcp livekit-docs
-```
-
-For Gemini CLI, use this command to install the server:
-
-```
-gemini mcp add --transport http livekit-docs https://docs.livekit.io/mcp
-```
-
-The project includes a complete [AGENTS.md](AGENTS.md) file for these assistants. You can modify this file to suit your needs. To learn more about this file, see [https://agents.md](https://agents.md).
-
-## Dev Setup
-
-This project uses [pnpm](https://pnpm.io/) as the package manager.
-
-Clone the repository and install dependencies:
-
-```console
-cd agent-starter-node
-pnpm install
-```
-
-Sign up for [LiveKit Cloud](https://cloud.livekit.io/) then set up the environment by copying `.env.example` to `.env.local` and filling in the required keys:
-
-- `LIVEKIT_URL`
-- `LIVEKIT_API_KEY`
-- `LIVEKIT_API_SECRET`
-
-You can load the LiveKit environment automatically using the [LiveKit CLI](https://docs.livekit.io/home/cli/cli-setup):
+### 1. Clone the Repository
 
 ```bash
+git clone https://github.com/sehgalaayu/livekit-interview-ai-assistant.git
+cd livekit-interview-ai-assistant
+```
+
+### 2. Install Dependencies
+
+```bash
+# Install root dependencies
+pnpm install
+
+# Install frontend dependencies
+cd agent-starter-embed
+pnpm install
+cd ..
+```
+
+### 3. Set Up Environment Variables
+
+Copy the example environment file and fill in your LiveKit credentials:
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` with your LiveKit credentials:
+
+```env
+LIVEKIT_URL=https://your-project.livekit.cloud
+LIVEKIT_API_KEY=your_api_key
+LIVEKIT_API_SECRET=your_api_secret
+INTERVIEW_TOPIC=JavaScript  # Optional: default interview topic
+```
+
+**Or use LiveKit CLI** (recommended):
+
+```bash
+# Install LiveKit CLI if you haven't
+npm install -g @livekit/cli
+
+# Authenticate with LiveKit Cloud
 lk cloud auth
+
+# Load environment variables automatically
 lk app env -w -d .env.local
 ```
 
-## Run the agent
+### 4. Download Required Models
 
-Before your first run, you must download certain models such as [Silero VAD](https://docs.livekit.io/agents/build/turns/vad/) and the [LiveKit turn detector](https://docs.livekit.io/agents/build/turns/turn-detector/):
+Before your first run, download the required models:
 
-```console
+```bash
 pnpm run download-files
 ```
 
-To run the agent during development, use the `dev` command:
+### 5. Run the Agent
 
-```console
+Start the interview agent:
+
+```bash
 pnpm run dev
 ```
 
-In production, use the `start` command:
+The agent will start and wait for connections. You should see output like:
 
-```console
-pnpm run start
+```
+Starting interview: JavaScript
 ```
 
-## Frontend & Telephony
+### 6. Run the Frontend (Optional)
 
-Get started quickly with our pre-built frontend starter apps, or add telephony support:
+In a separate terminal, start the web frontend:
 
-| Platform         | Link                                                                                                                | Description                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| **Web**          | [`livekit-examples/agent-starter-react`](https://github.com/livekit-examples/agent-starter-react)                   | Web voice AI assistant with React & Next.js        |
-| **iOS/macOS**    | [`livekit-examples/agent-starter-swift`](https://github.com/livekit-examples/agent-starter-swift)                   | Native iOS, macOS, and visionOS voice AI assistant |
-| **Flutter**      | [`livekit-examples/agent-starter-flutter`](https://github.com/livekit-examples/agent-starter-flutter)               | Cross-platform voice AI assistant app              |
-| **React Native** | [`livekit-examples/voice-assistant-react-native`](https://github.com/livekit-examples/voice-assistant-react-native) | Native mobile app with React Native & Expo         |
-| **Android**      | [`livekit-examples/agent-starter-android`](https://github.com/livekit-examples/agent-starter-android)               | Native Android app with Kotlin & Jetpack Compose   |
-| **Web Embed**    | [`livekit-examples/agent-starter-embed`](https://github.com/livekit-examples/agent-starter-embed)                   | Voice AI widget for any website                    |
-| **Telephony**    | [📚 Documentation](https://docs.livekit.io/agents/start/telephony/)                                                 | Add inbound or outbound calling to your agent      |
+```bash
+cd agent-starter-embed
+pnpm run build-embed-popup-script  # Build the embed script
+pnpm dev
+```
 
-For advanced customization, see the [complete frontend guide](https://docs.livekit.io/agents/start/frontend/).
+Open [http://localhost:3000](http://localhost:3000) in your browser to access the interview interface.
 
-## Using this template repo for your own project
+## 🎤 How to Use
 
-Once you've started your own project based on this repo, you should:
+### Starting an Interview
 
-1. **Check in your `pnpm-lock.yaml`**: This file is currently untracked for the template, but you should commit it to your repository for reproducible builds and proper configuration management. (The same applies to `livekit.toml`, if you run your agents in LiveKit Cloud)
+1. **Via Web Interface**: 
+   - Open the frontend at `http://localhost:3000`
+   - Select an interview topic (JavaScript, Python, React, etc.)
+   - Click "Start Interview"
+   - Allow microphone access when prompted
 
-2. **Remove the git tracking test**: Delete the "Check files not tracked in git" step from `.github/workflows/tests.yml` since you'll now want this file to be tracked. These are just there for development purposes in the template repo itself.
+2. **Via API**:
+   - The frontend makes a POST request to `/api/connection-details` with the interview topic
+   - The agent automatically starts when a participant joins the room
 
-## Deploying to production
+### Interview Flow
 
-This project is production-ready and includes a working `Dockerfile`. To deploy it to LiveKit Cloud or another environment, see the [deploying to production](https://docs.livekit.io/agents/ops/deployment/) guide.
+The AI assistant will:
+1. **Welcome** the candidate and explain the interview process
+2. **Ask 6-8 questions** progressively increasing in difficulty:
+   - Fundamental concepts
+   - Intermediate topics
+   - Advanced scenarios
+3. **Provide feedback** after each answer
+4. **Ask follow-up questions** when appropriate
+5. **Summarize performance** at the end
 
-## Self-hosted LiveKit
+### Configuring Interview Topics
 
-You can also self-host LiveKit instead of using LiveKit Cloud. See the [self-hosting](https://docs.livekit.io/home/self-hosting/) guide for more information. If you choose to self-host, you'll need to also use [model plugins](https://docs.livekit.io/agents/models/#plugins) instead of LiveKit Inference and will need to remove the [LiveKit Cloud noise cancellation](https://docs.livekit.io/home/cloud/noise-cancellation/) plugin.
+You can set the interview topic in multiple ways:
 
-## License
+1. **Environment Variable** (default for all interviews):
+   ```env
+   INTERVIEW_TOPIC=Python
+   ```
+
+2. **Room Metadata** (per-interview basis):
+   - The frontend sends the topic in the room metadata
+   - The agent reads it from `ctx.room.metadata`
+
+3. **Frontend Configuration**:
+   - Edit `agent-starter-embed/app-config.ts`:
+   ```typescript
+   export const APP_CONFIG_DEFAULTS: AppConfig = {
+     interviewTopic: 'React', // Change default topic here
+     // ... other config
+   };
+   ```
+
+## 🏗️ Project Structure
+
+```
+livekit-interview-ai-assistant/
+├── src/
+│   └── agent.ts              # Main interview agent logic
+├── agent-starter-embed/       # Next.js frontend application
+│   ├── app/                   # Next.js app directory
+│   │   ├── api/               # API routes (connection details)
+│   │   └── (app)/             # Main app pages
+│   ├── components/            # React components
+│   │   ├── embed-iframe/      # Iframe embed components
+│   │   ├── embed-popup/       # Popup embed components
+│   │   └── livekit/           # LiveKit UI components
+│   └── public/                # Static assets
+├── .env.example               # Environment variables template
+├── Dockerfile                 # Production Docker image
+└── package.json              # Root package configuration
+```
+
+## 🔧 Configuration
+
+### Agent Configuration
+
+The interview agent uses the following AI models (configured in `src/agent.ts`):
+
+- **Speech-to-Text**: `assemblyai/universal-streaming`
+- **LLM**: `openai/gpt-4.1-mini`
+- **Text-to-Speech**: `cartesia/sonic-3`
+
+You can modify these in `src/agent.ts`:
+
+```typescript
+const session = new voice.AgentSession({
+  stt: new inference.STT({
+    model: 'your-stt-model',
+  }),
+  llm: new inference.LLM({
+    model: 'your-llm-model',
+  }),
+  tts: new inference.TTS({
+    model: 'your-tts-model',
+  }),
+  // ...
+});
+```
+
+### Frontend Configuration
+
+Edit `agent-starter-embed/app-config.ts` to customize:
+- Default interview topic
+- UI features (chat, video, screen share)
+- Branding and colors
+
+## 🚢 Deployment
+
+### Deploying the Agent
+
+The project includes a `Dockerfile` for production deployment:
+
+```bash
+# Build the Docker image
+docker build -t interview-agent .
+
+# Run the container
+docker run -e LIVEKIT_URL=... -e LIVEKIT_API_KEY=... -e LIVEKIT_API_SECRET=... interview-agent
+```
+
+### Deploying to LiveKit Cloud
+
+1. **Push your code** to a Git repository
+2. **Create a new app** in LiveKit Cloud dashboard
+3. **Connect your repository** and configure environment variables
+4. **Deploy** - LiveKit Cloud will automatically build and deploy your agent
+
+See the [LiveKit deployment guide](https://docs.livekit.io/agents/ops/deployment/) for more details.
+
+### Deploying the Frontend
+
+The frontend is a Next.js application that can be deployed to:
+
+- **Vercel** (recommended for Next.js)
+- **Netlify**
+- **Any Node.js hosting** (Railway, Render, etc.)
+
+Make sure to set the environment variables in your hosting platform:
+- `LIVEKIT_URL`
+- `LIVEKIT_API_KEY`
+- `LIVEKIT_API_SECRET`
+- `NEXT_PUBLIC_CONN_DETAILS_ENDPOINT` (if using custom endpoint)
+
+## 📚 Available Scripts
+
+### Root Directory
+
+- `pnpm run dev` - Start the agent in development mode
+- `pnpm run build` - Build the TypeScript agent
+- `pnpm run start` - Start the agent in production mode
+- `pnpm run download-files` - Download required models (VAD, turn detector)
+- `pnpm run test` - Run tests
+- `pnpm run lint` - Lint code
+- `pnpm run format` - Format code
+
+### Frontend Directory (`agent-starter-embed/`)
+
+- `pnpm dev` - Start Next.js dev server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm build-embed-popup-script` - Build the embeddable popup script
+
+## 🧪 Testing
+
+Test the agent locally:
+
+```bash
+# Run tests
+pnpm run test
+
+# Run in watch mode
+pnpm run test:watch
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📖 Documentation
+
+- [LiveKit Agents Documentation](https://docs.livekit.io/agents)
+- [LiveKit Cloud](https://cloud.livekit.io/)
+- [LiveKit JavaScript SDK](https://docs.livekit.io/client-sdk-js/)
+
+## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Built with [LiveKit Agents](https://docs.livekit.io/agents)
+- Uses [LiveKit Cloud](https://cloud.livekit.io/) for infrastructure
+- Frontend built with [Next.js](https://nextjs.org/) and [LiveKit Components](https://github.com/livekit/components-react)
+
+## 💬 Support
+
+For issues and questions:
+- Open an issue on [GitHub](https://github.com/sehgalaayu/livekit-interview-ai-assistant/issues)
+- Join the [LiveKit Community Slack](https://livekit.io/join-slack)
+
+---
+
+Made with ❤️ using LiveKit Agents
